@@ -1,26 +1,55 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #061a22;
+  --gold: #ffd27a;
+  --cream: #fff3da;
+  --ember: #ff6b3d;
+  --below-year: 50vh;            /* set by JS: where the text starts */
+  color-scheme: dark;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--night); }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--cream);
+  font-family: Futura, "Avenir Next", "Century Gothic", "URW Gothic", Jost, "Trebuchet MS", sans-serif;
 }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+
+.message {
+  position: fixed; left: 0; right: 0; top: var(--below-year);
+  padding: 0 16px; text-align: center; pointer-events: none;
+  text-shadow: 0 1px 14px var(--night), 0 0 3px var(--night);
+}
+h1 { font-size: clamp(1.4rem, 4.2vmin + .4rem, 2.7rem); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+.clock { display: flex; justify-content: center; gap: clamp(16px, 4vw, 44px); margin-top: clamp(6px, 1.8vh, 18px); }
+.clock[hidden] { display: none; }
+.clock div { min-width: 3.2em; }
+.clock b {
+  display: block; font-size: clamp(1.7rem, 6vmin, 3.2rem); font-weight: 400; line-height: 1.1;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.clock span { font-size: .9rem; }
+
+.controls {
+  position: fixed; display: flex; gap: 10px;
+  top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+}
+.wish {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: max(20px, 4.5vh, env(safe-area-inset-bottom));
+  width: min(440px, calc(100% - 32px)); display: flex; gap: 8px;
+}
+button, input { font: inherit; font-size: 1rem; min-height: 44px; border-radius: 3px; }
+button {
+  padding: 0 16px; cursor: pointer; white-space: nowrap;
+  color: var(--cream); background: rgba(6, 26, 34, .78); border: 1px solid rgba(255, 210, 122, .5);
+}
+button:hover { border-color: var(--gold); background: rgba(24, 56, 66, .9); }
+.wish button { background: var(--gold); border-color: var(--gold); color: #2a1604; font-weight: 600; }
+.wish button:hover { background: var(--cream); }
+.wish input {
+  flex: 1; min-width: 0; padding: 0 14px;
+  color: var(--cream); background: rgba(6, 26, 34, .86); border: 1px solid rgba(255, 243, 218, .5);
+}
+.wish input::placeholder { color: #b9c9c8; opacity: 1; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
